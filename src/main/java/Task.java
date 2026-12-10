@@ -27,4 +27,8 @@ public class Task {
         this.description = description;
     }
 
+    public String toJson() {
+        return "{\"id\":\"" + this.id.strip() + "\", \"description\":\"" + this.description.strip() + "\", \"status\":\"" + this.status.toString() + "\"}";
+    }
+
 }
