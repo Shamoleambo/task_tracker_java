@@ -15,6 +15,10 @@ public class Task {
         return this.id;
     }
 
+    public Status getStatus() {
+        return this.status;
+    }
+
     public void markInProgress() {
         this.status = Status.IN_PROGRESS;
     }
