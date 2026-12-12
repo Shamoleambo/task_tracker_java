@@ -74,7 +74,7 @@ public class TaskTracker {
 
     public void deleteTask(String id) {
         Task task = this.findTask(id);
-        this.tasks.remove(id);
+        this.tasks.remove(task);
     }
 
     public void markInProgress(String id) {
