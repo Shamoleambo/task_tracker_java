@@ -61,4 +61,10 @@ public class Task {
         return task;
     }
 
+    @Override
+    public String toString() {
+        return "id: " + this.id + ", description: " + this.description.strip() + ", status: " +
+                this.status;
+    }
+
 }
