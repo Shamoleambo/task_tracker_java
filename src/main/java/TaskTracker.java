@@ -68,8 +68,13 @@ public class TaskTracker {
     }
 
     public void updateTask(String id, String newDescription) {
-        Task task = findTask(id);
+        Task task = this.findTask(id);
         task.updateDescription(newDescription);
+    }
+
+    public void deleteTask(String id) {
+        Task task = this.findTask(id);
+        this.tasks.remove(id);
     }
 
     public Task findTask(String id) throws IllegalArgumentException {
