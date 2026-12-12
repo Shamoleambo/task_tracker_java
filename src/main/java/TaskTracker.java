@@ -77,6 +77,11 @@ public class TaskTracker {
         this.tasks.remove(id);
     }
 
+    public void markInProgress(String id) {
+        Task task = this.findTask(id);
+        task.markInProgress();
+    }
+
     public Task findTask(String id) throws IllegalArgumentException {
         for (Task task : this.tasks) {
             if (task.getId().equals(id)) {
