@@ -1,5 +1,5 @@
 public enum Status {
-    NOT_DONE("Not done"), IN_PROGRESS("In progress"), DONE("Done");
+    TODO("Todo"), IN_PROGRESS("In progress"), DONE("Done");
 
     private final String value;
 

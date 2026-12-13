@@ -8,7 +8,7 @@ public class Task {
     public Task(String description) {
         this.id = UUID.randomUUID().toString();
         this.description = description;
-        this.status = Status.NOT_DONE;
+        this.status = Status.TODO;
     }
 
     public String getId() {
@@ -46,8 +46,8 @@ public class Task {
 
         Status status;
 
-        if (statusString.equals("Not done")) {
-            status = Status.NOT_DONE;
+        if (statusString.equals("Todo")) {
+            status = Status.TODO;
         } else if (statusString.equals("In progress")) {
             status = Status.IN_PROGRESS;
         } else {
