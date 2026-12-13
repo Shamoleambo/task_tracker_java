@@ -1,17 +1,16 @@
-import java.util.UUID;
-
 public class Task {
-    private String id;
+    private static int lastId = 0; // Static variable to keep track of the last ID assigned
+    private int id;
     private String description;
     private Status status;
 
     public Task(String description) {
-        this.id = UUID.randomUUID().toString();
+        this.id = ++lastId;
         this.description = description;
         this.status = Status.TODO;
     }
 
-    public String getId() {
+    public int getId() {
         return this.id;
     }
 
@@ -32,7 +31,7 @@ public class Task {
     }
 
     public String toJson() {
-        return "{\"id\":\"" + this.id.strip() + "\", \"description\":\"" + this.description.strip() + "\", \"status\":\"" + this.status.toString() + "\"}";
+        return "{\"id\":\"" + this.id + "\", \"description\":\"" + this.description.strip() + "\", \"status\":\"" + this.status.toString() + "\"}";
     }
 
     public static Task fromJson(String json) {
@@ -40,7 +39,7 @@ public class Task {
                 .replace("}", "").replace("\"", "")
                 .replace(":", ",").split(",");
 
-        String id = json1[1];
+        String id = json1[1].strip();
         String description = json1[3];
         String statusString = json1[5].strip();
 
@@ -55,8 +54,12 @@ public class Task {
         }
 
         Task task = new Task(description);
-        task.id = id;
+        task.id = Integer.parseInt(id);
         task.status = status;
+
+        if (Integer.parseInt(id) > lastId) {
+            lastId = Integer.parseInt(id);
+        }
 
         return task;
     }
