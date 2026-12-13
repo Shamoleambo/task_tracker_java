@@ -64,6 +64,7 @@ public class TaskManager {
     public void addTask(String description) {
         Task newTask = new Task(description);
         this.tasks.add(newTask);
+        System.out.println("Task added successfully (ID: " + newTask.getId() + ")");
     }
 
     public void updateTask(String id, String newDescription) {
