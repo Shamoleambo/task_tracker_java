@@ -95,17 +95,9 @@ public class TaskManager {
         }
     }
 
-    public void quit() {
-        try {
-            saveTasks();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     public Task findTask(String id) throws IllegalArgumentException {
         for (Task task : this.tasks) {
-            if (task.getId().equals(id)) {
+            if (task.getId() == Integer.parseInt(id)) {
                 return task;
             }
         }
