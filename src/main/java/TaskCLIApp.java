@@ -18,6 +18,7 @@ public class TaskCLIApp {
                 }
                 String description = args[1];
                 taskManager.addTask(description);
+                System.out.println("Task created successfully");
                 break;
             case "update":
                 if (args.length < 3) {
@@ -27,6 +28,7 @@ public class TaskCLIApp {
                 String idUpdate = args[1];
                 String newDescription = args[2];
                 taskManager.updateTask(idUpdate, newDescription);
+                System.out.println("Task updated successfully (ID: " + idUpdate + ")");
                 break;
             case "delete":
                 if (args.length < 2) {
