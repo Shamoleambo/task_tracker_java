@@ -4,7 +4,7 @@ public class TaskCLIApp {
         TaskManager taskManager = new TaskManager();
 
         if (args.length < 1) {
-            System.out.println("Usage: TaskCLIApp <command> [arguments]");
+            System.out.println("Usage: task-cli <command> [arguments]");
             return;
         }
 
@@ -13,11 +13,20 @@ public class TaskCLIApp {
         switch (command) {
             case "add":
                 if (args.length < 2) {
-                    System.out.println("Usage: TaskCLIApp add <description>");
+                    System.out.println("Usage: task-cli add <description>");
                     return;
                 }
                 String description = args[1];
                 taskManager.addTask(description);
+                break;
+            case "update":
+                if (args.length < 3) {
+                    System.out.println("Usage: task-cli update <id> <new description>");
+                    return;
+                }
+                String id = args[1];
+                String newDescription = args[2];
+                taskManager.updateTask(id, newDescription);
                 break;
         }
     }
