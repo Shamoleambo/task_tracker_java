@@ -16,6 +16,9 @@ public class TaskCLIApp {
                     System.out.println("Usage: TaskCLIApp add <description>");
                     return;
                 }
+                String description = args[1];
+                taskManager.addTask(description);
+                break;
         }
     }
 }
