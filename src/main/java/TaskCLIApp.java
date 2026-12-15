@@ -24,9 +24,18 @@ public class TaskCLIApp {
                     System.out.println("Usage: task-cli update <id> <new description>");
                     return;
                 }
-                String id = args[1];
+                String idUpdate = args[1];
                 String newDescription = args[2];
-                taskManager.updateTask(id, newDescription);
+                taskManager.updateTask(idUpdate, newDescription);
+                break;
+            case "delete":
+                if (args.length < 2) {
+                    System.out.println("Usage: task-cli delete <id>");
+                    return;
+                }
+                String idDeletion = args[1];
+                taskManager.deleteTask(idDeletion);
+                System.out.println("Task deleted successfully (ID: " + idDeletion + ")");
                 break;
         }
     }
