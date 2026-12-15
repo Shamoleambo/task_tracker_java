@@ -71,6 +71,9 @@ public class TaskCLIApp {
                     taskManager.listTasks(filterStatus.toString());
                 }
                 break;
+            default:
+                System.out.println("Unknown command: " + command);
+                break;
         }
     }
 }
