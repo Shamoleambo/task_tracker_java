@@ -40,7 +40,7 @@ public class TaskManager {
         return storedTasks;
     }
 
-    private void saveTasks() {
+    public void saveTasks() {
         StringBuilder sb = new StringBuilder();
         sb.append("[\n");
 
