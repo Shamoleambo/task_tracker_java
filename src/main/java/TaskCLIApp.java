@@ -75,5 +75,6 @@ public class TaskCLIApp {
                 System.out.println("Unknown command: " + command);
                 break;
         }
+        taskManager.saveTasks();
     }
 }
