@@ -57,6 +57,20 @@ public class TaskCLIApp {
                 taskManager.markDone(idMarkDone);
                 System.out.println("Task marked as Done (ID: " + idMarkDone + ")");
                 break;
+            case "list":
+                if (args.length < 2) {
+                    taskManager.listTasks("All");
+                } else {
+                    Status filterStatus;
+                    try {
+                        filterStatus = Status.valueOf(args[1].toUpperCase().replace("-", "_"));
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid Status: " + args[1]);
+                        return;
+                    }
+                    taskManager.listTasks(filterStatus.toString());
+                }
+                break;
         }
     }
 }
