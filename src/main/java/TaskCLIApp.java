@@ -7,5 +7,15 @@ public class TaskCLIApp {
             System.out.println("Usage: TaskCLIApp <command> [arguments]");
             return;
         }
+
+        String command = args[0];
+
+        switch (command) {
+            case "add":
+                if (args.length < 2) {
+                    System.out.println("Usage: TaskCLIApp add <description>");
+                    return;
+                }
+        }
     }
 }
