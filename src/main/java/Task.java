@@ -76,7 +76,7 @@ public class Task {
     @Override
     public String toString() {
         return "id: " + this.id + ", description: " + this.description.strip() + ", status: " +
-                this.status;
+                this.status + ", createdAt: " + this.createdAt + ", updatedAt: " + this.updatedAt;
     }
 
 }
