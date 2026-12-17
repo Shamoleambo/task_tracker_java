@@ -6,7 +6,7 @@ import java.util.List;
 
 public class TaskManager {
 
-    private final Path FILE_PATH = Path.of("/home/tidz/program/task_tracker_java/tasks.json");
+    private final Path FILE_PATH = Path.of("tasks.json");
     private List<Task> tasks;
 
     public TaskManager() {
