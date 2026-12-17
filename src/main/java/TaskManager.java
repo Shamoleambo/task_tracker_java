@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class TaskManager {
 
@@ -68,22 +69,22 @@ public class TaskManager {
     }
 
     public void updateTask(String id, String newDescription) {
-        Task task = this.findTask(id);
+        Task task = this.findTask(id).orElseThrow(() -> new IllegalArgumentException("Task with ID " + id + " not found!"));
         task.updateDescription(newDescription);
     }
 
     public void deleteTask(String id) {
-        Task task = this.findTask(id);
+        Task task = this.findTask(id).orElseThrow(() -> new IllegalArgumentException("Task with ID " + id + " not found!"));
         this.tasks.remove(task);
     }
 
     public void markInProgress(String id) {
-        Task task = this.findTask(id);
+        Task task = this.findTask(id).orElseThrow(() -> new IllegalArgumentException("Task with ID " + id + " not found!"));
         task.markInProgress();
     }
 
     public void markDone(String id) {
-        Task task = this.findTask(id);
+        Task task = this.findTask(id).orElseThrow(() -> new IllegalArgumentException("Task with ID " + id + " not found!"));
         task.markDone();
     }
 
@@ -96,13 +97,8 @@ public class TaskManager {
         }
     }
 
-    public Task findTask(String id) throws IllegalArgumentException {
-        for (Task task : this.tasks) {
-            if (task.getId() == Integer.parseInt(id)) {
-                return task;
-            }
-        }
-
-        throw new IllegalArgumentException("Task with ID " + id + " not found!");
+    public Optional<Task> findTask(String id) {
+        int parsedId = Integer.parseInt(id);
+        return this.tasks.stream().filter(task -> task.getId() == parsedId).findFirst();
     }
 }
