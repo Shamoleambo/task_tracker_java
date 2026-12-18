@@ -21,6 +21,7 @@ This project is based on the [Task Tracker challenge from roadmap.sh](https://ro
 - Java Standard Library
 - JSON
 - Git
+- Bash
 
 ## Getting Started
 
@@ -29,13 +30,51 @@ This project is based on the [Task Tracker challenge from roadmap.sh](https://ro
 - JDK 25
 - Apache Maven
 - Git
+- Linux with Bash (for the installation script)
 
 ### Instalation
 
 Clone the repository:
 
 ```bash
-mvn compile
+git clone https://github.com/Shamoleambo/task_tracker_java.git
+cd task_tracker_java
+```
+
+Compile and package the project into an executable JAR:
+
+```bash
+mvn clean package
+```
+
+Install the application:
+
+```bash
+bash install.sh
+```
+
+The installation script installs the executable launcher and the JAR
+in the following directories:
+
+~/.local/
+├── bin/
+│   └── task-cli
+└── share/
+└── task-cli/
+└── task-cli.jar
+
+No administrator privileges are required.
+
+If `~/.local/bin` is not already in your `PATH`, add the following line to your `~/.bashrc`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Reload your Bash configuration:
+
+```bash
+source ~/.bashrc
 ```
 
 ### Running the Application
@@ -51,47 +90,47 @@ java -cp target/classes TaskCLIApp <command> [arguments]
 ### Add a task
 
 ```bash
-java -cp target/classes TaskCLIApp add "Study Java"
+task-cli add "Study Java"
 ```
 
 ### Update a task
 
 ```bash
-java -cp target/classes TaskCLIApp update 1 "Study Java Streams"
+task-cli update 1 "Study Java Streams"
 ```
 
 ### Mark a task as in progress
 
 ```bash
-java -cp target/classes TaskCLIApp mark-in-progress 1
+task-cli mark-in-progress 1
 ```
 
 ### Mark a task as done
 
 ```bash
-java -cp target/classes TaskCLIApp mark-done 1
+task-cli mark-done 1
 ```
 
 ### List tasks
 
 ```bash
 # List all tasks
-java -cp target/classes TaskCLIApp list
+task-cli TaskCLIApp list
 
 # List pending tasks
-java -cp target/classes TaskCLIApp list todo
+task-cli list todo
 
 # List tasks in progress
-java -cp target/classes TaskCLIApp list in-progress
+task-cli list in-progress
 
 # List completed tasks
-java -cp target/classes TaskCLIApp list done
+task-cli list done
 ```
 
 ### Delete a task
 
 ```bash
-java -cp target/classes TaskCLIApp delete 1
+task-cli delete 1
 ```
 
 ## Project Structure
@@ -108,6 +147,8 @@ task_tracker_java/
 ├── .gitignore
 ├── pom.xml
 └── README.md
+├── task-cli
+└── install.sh
 ```
 
 | Component | Responsibility |
@@ -117,11 +158,23 @@ task_tracker_java/
 | `Task` | Task properties, state changes and JSON serialization/deserialization. |
 | `Status` | Enum representing the available task statuses. |
 | `pom.xml` | Maven project and Java compiler configuration. |
+|`task-cli`|Bash launcher that forwards command-line arguments to the JAR.|
+|`install.sh`|Installs the launcher and the executable JAR for the current user.|
 
 
 ## Data Persistence
 
 Tasks are stored in a `tasks.json` file in the current working directory.
+
+Each directory has its own independent task list. For example:
+
+```bash
+cd ~/Videos
+task-cli add "Edit a video"
+
+cd ~/Music
+task-cli add "Listen to a new album"
+```
 
 Each task contains the following properties:
 
