@@ -3,6 +3,6 @@
 set -e
 
 rm -f "$HOME/.local/bin/task-cli"
-rm -f "$HOME/.local/share/task-cli/task-cli.jar"
+rm -rf "$HOME/.local/share/task-cli"
 
 echo "Task Tracker uninstalled successfully!"
