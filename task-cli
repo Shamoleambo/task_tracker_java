@@ -1,0 +1,3 @@
+#!/bin/bash
+
+exec java -jar "target/task_tracker_java-1.0-SNAPSHOT.jar" "$@"
