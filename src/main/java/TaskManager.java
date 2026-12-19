@@ -100,7 +100,16 @@ public class TaskManager {
     }
 
     public Optional<Task> findTask(String id) {
-        int parsedId = Integer.parseInt(id);
+        int parsedId;
+        try {
+            parsedId = Integer.parseInt(id);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid task ID: " + id);
+        }
+
+        if (parsedId <= 0) {
+            throw new IllegalArgumentException("Invalid task ID: " + id);
+        }
         return this.tasks.stream().filter(task -> task.getId() == parsedId).findFirst();
     }
 }
