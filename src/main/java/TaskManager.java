@@ -26,6 +26,8 @@ public class TaskManager {
             String[] taskList = jsonContent.replace("[", "").replace("]", "").split("},");
 
             for (String taskJson : taskList) {
+                if (taskJson.isBlank()) return storedTasks;
+
                 if (!taskJson.endsWith("}")) {
                     taskJson = taskJson + "}";
                     storedTasks.add(Task.fromJson(taskJson));
